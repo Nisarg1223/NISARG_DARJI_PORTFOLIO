@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react'
-import introVideo from '../assets/real_intro_portfolio_1.mp4'
+import introImage from '../assets/Cobalt Blue NISARG Editorial Portrait Transparent.png'
+import introBgImage from '../assets/intro_background.png'
 
 const IntroLoader = ({ onComplete }) => {
   const [isExiting, setIsExiting] = useState(false)
-  const videoRef = useRef(null)
   const exitTimeoutRef = useRef(null)
   const hasFinishedRef = useRef(false)
 
-  const handleVideoEnd = () => {
+  const handleEnter = () => {
     if (hasFinishedRef.current) return
     hasFinishedRef.current = true
     setIsExiting(true)
@@ -22,32 +22,14 @@ const IntroLoader = ({ onComplete }) => {
   }
 
   useEffect(() => {
-    const video = videoRef.current
-    if (video) {
-      // Explicitly reset video position and playback rate on every reload
-      video.currentTime = 0
-      video.defaultPlaybackRate = 0.85
-      video.playbackRate = 0.85
-      video.play().catch(() => {
-        if (video) {
-          video.muted = true
-          video.currentTime = 0
-          video.defaultPlaybackRate = 0.85
-          video.playbackRate = 0.85
-          video.play().catch(() => {})
-        }
-      })
-    }
-
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        handleVideoEnd()
+      if (e.key === 'Enter' || e.key === 'Escape') {
+        handleEnter()
       }
     }
     window.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      // Clear all timeouts and event listeners on unmount/reload
       if (exitTimeoutRef.current) {
         clearTimeout(exitTimeoutRef.current)
         exitTimeoutRef.current = null
@@ -57,37 +39,31 @@ const IntroLoader = ({ onComplete }) => {
   }, [])
 
   return (
-    <div
-      className={`intro-loader-fullscreen ${isExiting ? 'is-exiting-up' : ''}`}
-      onClick={handleVideoEnd}
-    >
-      <video
-        ref={videoRef}
-        src={introVideo}
-        className="intro-video-fullscreen"
-        autoPlay
-        playsInline
-        muted
-        preload="auto"
-        onEnded={handleVideoEnd}
-        onError={handleVideoEnd}
+    <div className={`intro-loader-fullscreen ${isExiting ? 'is-exiting-up' : ''}`}>
+      <img
+        src={introBgImage}
+        alt=""
+        className="intro-bg-fullscreen"
+        aria-hidden="true"
+      />
+      <img
+        src={introImage}
+        alt="Nisarg Darji"
+        className="intro-video-fullscreen intro-image-fullscreen"
       />
 
-      {/* Floating Skip Button */}
+      {/* Stylish Enter Button */}
       <button
         type="button"
-        className="intro-skip-btn"
-        onClick={(e) => {
-          e.stopPropagation()
-          handleVideoEnd()
-        }}
-        aria-label="Skip Intro Video"
+        className="intro-enter-btn"
+        onClick={handleEnter}
+        aria-label="Enter Portfolio"
       >
-        <span className="intro-skip-text">SKIP INTRO</span>
-        <span className="intro-skip-icon">
+        <span className="intro-enter-text">ENTER</span>
+        <span className="intro-enter-arrow" aria-hidden="true">
           <svg
-            width="13"
-            height="13"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -95,11 +71,10 @@ const IntroLoader = ({ onComplete }) => {
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            <polygon points="5 4 15 12 5 20 5 4" fill="currentColor" />
-            <line x1="19" y1="5" x2="19" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
           </svg>
         </span>
-        <span className="intro-skip-esc">ESC</span>
       </button>
     </div>
   )

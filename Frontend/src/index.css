@@ -6415,7 +6415,7 @@ html.lenis body {
   width: 100vw;
   height: 100vh;
   z-index: 999999;
-  background-color: #000000;
+  background-color: #053d90;
   overflow: hidden;
   margin: 0;
   padding: 0;
@@ -6443,48 +6443,110 @@ html.lenis body {
   outline: none;
 }
 
-/* Intro Video Floating Skip Button */
-.intro-skip-btn {
+.intro-bg-fullscreen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.intro-image-fullscreen {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* Stylish Floating ENTER Button */
+.intro-enter-btn {
   position: absolute;
   bottom: 2.5rem;
   right: 2.5rem;
   z-index: 1000000;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 1.25rem;
-  background: rgba(18, 20, 16, 0.65);
+  gap: 0.85rem;
+  padding: 0.72rem 1.35rem 0.72rem 1.65rem;
+  background: rgba(246, 241, 230, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
   border-radius: 9999px;
-  color: #FFFFFF;
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  color: #051640;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   cursor: pointer;
   outline: none;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 12px 32px rgba(2, 11, 38, 0.45), 0 0 0 0 rgba(246, 241, 230, 0.45);
   user-select: none;
+  animation: enterPulse 2.6s ease-in-out infinite;
 }
 
-.intro-skip-btn:hover {
+@keyframes enterPulse {
+  0%, 100% {
+    box-shadow: 0 12px 32px rgba(2, 11, 38, 0.45), 0 0 0 0 rgba(246, 241, 230, 0.45);
+  }
+  60% {
+    box-shadow: 0 12px 32px rgba(2, 11, 38, 0.45), 0 0 0 10px rgba(246, 241, 230, 0);
+  }
+}
+
+.intro-enter-btn:hover {
   background: var(--color--lime, #D2F800);
-  color: #0B0F02;
+  color: #051640;
   border-color: var(--color--lime, #D2F800);
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 8px 25px rgba(210, 248, 0, 0.35);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 16px 36px rgba(210, 248, 0, 0.38);
 }
 
-.intro-skip-btn:active {
-  transform: translateY(0) scale(0.98);
+.intro-enter-btn:active {
+  transform: translateY(0) scale(0.97);
 }
 
-.intro-skip-text {
+.intro-enter-text {
   line-height: 1;
+}
+
+.intro-enter-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #051640;
+  color: #F6F1E6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+
+.intro-enter-btn:hover .intro-enter-arrow {
+  transform: translateX(3px);
+  background: #051640;
+  color: var(--color--lime, #D2F800);
+}
+
+@media (max-width: 768px) {
+  .intro-enter-btn {
+    bottom: 1.6rem;
+    right: 50%;
+    transform: translateX(50%);
+    padding: 0.65rem 1.15rem 0.65rem 1.45rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+  }
+
+  .intro-enter-btn:hover {
+    transform: translateX(50%) translateY(-2px) scale(1.03);
+  }
 }
 
 .intro-skip-icon {
