@@ -11,6 +11,7 @@ import Menu from './components/Menu'
 import secondpageImage from './assets/secondpage_image.png'
 import signatureImage from './assets/signature_image.png'
 import IntroLoader from './components/IntroLoader'
+import Footer from './components/Footer'
 import LanyardBadge from './components/LanyardBadge'
 import CertificatePass from './components/CertificatePass'
 import Interest from './components/Interest'
@@ -2389,94 +2390,8 @@ const App = () => {
         </defs>
       </svg>
 
-      {/* Footer Section */}
-      <section className="s is-footer">
-        <div className="c is-footer">
-          <div className="footer-layout-w">
-            <div className="footer-layout-clip">
-              <div className="footer-inner-layout">
-
-                {/* Statement overlay with signature */}
-                <div className="footer-statement-w">
-                  <div className="footer-statement-layout">
-                    <div className="footer-rive-w">
-                      <img
-                        src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67cecea4e9d311047dcb51e5_ln4-hw-signature2.svg"
-                        alt="Lando signature"
-                      />
-                    </div>
-                    <h2 className="text-impact-sm-mona footer">
-                      <span>ALWAYS </span>
-                      <span className="text-impact-sm-brier c-lime-off">BRINGING</span>
-                      <br />
-                      <span>THE </span>
-                      <span className="text-impact-sm-brier c-lime-off">FIGHT.</span>
-                    </h2>
-                  </div>
-                </div>
-
-                {/* Left and Right navigation link columns */}
-                <div className="footer-links-w">
-                  <div className="footer-links-col">
-                    <div className="text-eyebrow">pages</div>
-                    <div className="footer-links-layout">
-                      <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('#home'); }} className="text-link-w">Home</a>
-                      <a href="https://github.com/Nisarg1223/my-live-projects" target="_blank" rel="noopener noreferrer" className="text-link-w">Live Projects</a>
-                      <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('#about'); }} className="text-link-w">About</a>
-                      <a href="/interest" onClick={(e) => { e.preventDefault(); navigateTo('/interest'); }} className="text-link-w">Interest</a>
-                      <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('#contact'); }} className="text-link-w c-lime">Contact</a>
-                    </div>
-                  </div>
-
-                  <div className="footer-links-col">
-                    <div className="text-eyebrow">Follow On</div>
-                    <div className="footer-links-layout">
-                      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" className="text-link-w">Instagram</a>
-                      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" className="text-link-w">Youtube</a>
-                      <a href="https://www.twitch.tv" target="_blank" rel="noopener noreferrer" className="text-link-w">Twitch</a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Center Business enquiries button */}
-                <div className="footer-bg-helmet-w">
-                  <div className="footer-bg-helmet-layout">
-                    <div className="footer-bg-bottom-btn-w">
-                      <a
-                        href="https://mail.google.com/mail/?view=cm&fs=1&to=darjinisarg49@gmail.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-w"
-                      >
-                        <span>business enquiries</span>
-                        <span>↗</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Topographic pattern overlay */}
-                <div className="footer-bg-pattern-w">
-                  <img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67dbeba158707fa1cd5e5e45_blobs_footer_1.svg" alt="Background pattern" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Legal bottom row */}
-          <div className="footer-legal-links-w">
-            <div className="footer-legal-links-col">
-              <span style={{ fontWeight: 700 }}>© 2026 NISARG DARJI.</span>
-              <span>All rights reserved</span>
-            </div>
-            <div className="footer-legal-links-col">
-              <a href="/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-              <a href="/legal/terms-conditions" target="_blank" rel="noopener noreferrer">Terms</a>
-            </div>
-          </div>
-        </div>
-        <div className="footer-bg-gradient"></div>
-      </section>
+      {/* Awwwards-Style Editorial Footer */}
+      <Footer onScrollToSection={scrollToSection} onNavigate={navigateTo} />
 
       {/* Centered Social Card Modal Lightbox */}
       <AnimatePresence>

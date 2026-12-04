@@ -213,10 +213,8 @@ const Menu = ({ isOpen, onClose, onNavigate }) => {
         </div>
 
         <div className="menu-deck-socials">
-          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TIKTOK</a>
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
           <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
-          <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer">TWITCH</a>
         </div>
       </footer>
     </div>
