@@ -3,8 +3,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion, useAnimation, AnimatePresence } from 'framer-motion'
 import Lenis from 'lenis'
-import heroImage from './assets/Hero_image.png'
-import backgroundVideo from './assets/test_video_7.mp4'
+import heroImage from './assets/hero_me.png'
+import backgroundVideo from './assets/hero_background_2.mp4'
 import Navbar from './components/Navbar'
 import Menu from './components/Menu'
 import secondpageImage from './assets/secondpage_image.png'
@@ -1700,79 +1700,112 @@ const App = () => {
             {/* Scaling Hero Card */}
             <div ref={heroCardRef} className="home-hero-card-w">
               {/* Hero Section */}
-              <section className="s home-hero" style={{ width: '100vw', height: '100vh', padding: 0 }}>
-                {/* Background Video */}
+              <section className="s home-hero home-hero-blue-trial" style={{ width: '100vw', height: '100vh', padding: 0 }}>
+                {/* Moving Background Video */}
                 <video ref={videoRef} autoPlay loop muted playsInline className="hero-bg-video">
                   <source src={backgroundVideo} type="video/mp4" />
                 </video>
 
-                {/* Topographic Line Background overlaying the video */}
-                <div className="home-hero-bg-lines">
-                  <svg viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M-150,150 C50,200 150,100 180,350 C210,600 50,750 -100,800" stroke="rgba(0,0,0,0.06)" strokeWidth="2" fill="none" />
-                    <path d="M-100,100 C150,150 250,50 280,350 C310,650 150,850 -50,900" stroke="rgba(0,0,0,0.06)" strokeWidth="2" fill="none" />
-                    <path d="M-200,200 C-50,250 50,150 80,350 C110,550 -50,650 -150,700" stroke="rgba(0,0,0,0.06)" strokeWidth="1.5" fill="none" />
+                {/* Hero Portrait Cutout (Preserves heroImageRef GSAP load animation) */}
+                <div className="home-hero-center-img-w hero-trial-portrait-w">
+                  <img ref={heroImageRef} src={heroImage} alt="Nisarg Darji" style={{ transformOrigin: 'bottom center' }} />
+                </div>
 
-                    <path d="M1590,150 C1390,200 1290,100 1260,350 C1230,600 1390,750 1540,800" stroke="rgba(0,0,0,0.06)" strokeWidth="2" fill="none" />
-                    <path d="M1540,100 C1290,150 1190,50 1160,350 C1130,650 1290,850 1490,900" stroke="rgba(0,0,0,0.06)" strokeWidth="2" fill="none" />
+                {/* Top-Left JS Shield Badge & Top-Right CODER | BUILDER Pills */}
+                <div ref={nextRaceRef} className="hero-trial-top-bar">
+                  <div className="hero-js-shield" aria-label="JavaScript">
+                    <svg viewBox="0 0 44 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4 3C4 1.34315 5.34315 0 7 0H37C38.6569 0 40 1.34315 40 3V35.5C40 37.3 38.9 38.9 37.3 39.7L23.3 46.7C22.5 47.1 21.5 47.1 20.7 46.7L6.7 39.7C5.1 38.9 4 37.3 4 35.5V3Z" fill="#FFE600" />
+                      <text x="22" y="29" textAnchor="middle" fill="#020B24" fontFamily="'Big Shoulders Display', sans-serif" fontWeight="900" fontSize="22" letterSpacing="-0.5">JS</text>
+                      <rect x="14" y="34" width="16" height="3.2" rx="1.6" fill="#020B24" />
+                    </svg>
+                  </div>
+
+                  <div className="hero-role-pills">
+                    <span className="hero-pill-coder">CODER</span>
+                    <span className="hero-pill-builder">BUILDER</span>
+                  </div>
+                </div>
+
+                {/* Center Yellow Dry-Brush Swirl + Giant "NISARG DARJI" Title */}
+                <div className="hero-trial-center-title-w">
+                  <svg className="hero-yellow-brush" viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                      d="M95 162 C 185 110, 290 22, 342 36 C 388 48, 250 148, 304 166 C 362 184, 512 24, 566 44 C 618 64, 466 158, 528 168 C 584 176, 650 105, 695 72"
+                      stroke="#FFE600"
+                      strokeWidth="22"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M72 174 C 170 124, 275 34, 336 44 C 378 52, 240 156, 298 172 C 358 188, 504 34, 558 52 C 610 70, 462 164, 524 174"
+                      stroke="#FFF04D"
+                      strokeWidth="9"
+                      strokeLinecap="round"
+                      strokeDasharray="18 10"
+                      opacity="0.85"
+                    />
                   </svg>
+                  <h1 className="hero-trial-name">NISARG DARJI</h1>
                 </div>
 
-                {/* Center Image (Perfect Centered Styling) */}
-                <div className="home-hero-center-img-w">
-                  <img ref={heroImageRef} src={heroImage} alt="Lando Norris" style={{ transformOrigin: 'bottom center' }} />
-                </div>
+                {/* Bottom Center Tagline + Full Stack Developer & Tech Icons */}
+                <div ref={leftTextRef} className="hero-trial-bottom-stack">
+                  <div className="hero-trial-divider-row">
+                    <span className="trial-line"></span>
+                    <span className="trial-tagline">DEVELOP &bull; INNOVATE &bull; CREATE</span>
+                    <span className="trial-line"></span>
+                  </div>
 
-                {/* Left creative text */}
-                <div ref={leftTextRef} className="hero-left-text-w">
-                  <div className="hero-creative-text">creative</div>
-                  <div className="hero-dev-text">web developer</div>
-                </div>
-
-                {/* Next Race Right Component adapted for Coding Stats */}
-                <div ref={nextRaceRef} className="home-hero-next-race-w">
-                  <div className="home-hero-next-race-container">
-                    {/* Outline border */}
-                    <div className="home-hero-next-race-bg">
-                      <svg width="100%" height="100%" viewBox="0 0 119 244" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M118.5 6v232a5.5 5.5 0 0 1-5.5 5.5H6a5.5 5.5 0 0 1-5.5-5.5V25A5.5 5.5 0 0 1 6 19.5h46.346c4.695 0 9.167-2 12.297-5.498l7.46-8.337A15.5 15.5 0 0 1 83.653.5H113a5.5 5.5 0 0 1 5.5 5.5Z" stroke="currentColor" strokeWidth="1.5" />
+                  <div className="hero-trial-role-row">
+                    <div className="hero-js-shield-sm" aria-hidden="true">
+                      <svg viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 2.5C2 1.11929 3.11929 0 4.5 0H27.5C28.8807 0 30 1.11929 30 2.5V25.5C30 26.8 29.2 28 28 28.6L17.2 34.1C16.4 34.5 15.6 34.5 14.8 34.1L4 28.6C2.8 28 2 26.8 2 25.5V2.5Z" fill="#FFE600" />
+                        <text x="16" y="21" textAnchor="middle" fill="#020B24" fontFamily="'Big Shoulders Display', sans-serif" fontWeight="900" fontSize="16">JS</text>
+                        <rect x="10" y="24.5" width="12" height="2.4" rx="1.2" fill="#020B24" />
                       </svg>
                     </div>
 
-                    {/* Top Title */}
-                    <div className="next-race-title">Dev Stack</div>
+                    <span className="hero-trial-role-title">FULL STACK DEVELOPER</span>
+                    <span className="hero-trial-pipe" aria-hidden="true">|</span>
 
-                    {/* Coding Symbol SVG */}
-                    <div className="next-race-circuit-w">
-                      <svg viewBox="0 0 100 60" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '65%', height: 'auto' }}>
-                        <polyline points="30 15 10 30 30 45" />
-                        <polyline points="70 15 90 30 70 45" />
-                        <line x1="55" y1="10" x2="45" y2="50" />
+                    <div className="hero-trial-tech-icons">
+                      {/* React */}
+                      <svg viewBox="0 0 32 32" fill="none" className="trial-tech-icon" aria-label="React">
+                        <circle cx="16" cy="16" r="2.6" fill="#61DAFB" />
+                        <ellipse cx="16" cy="16" rx="12" ry="4.6" stroke="#61DAFB" strokeWidth="1.6" />
+                        <ellipse cx="16" cy="16" rx="12" ry="4.6" stroke="#61DAFB" strokeWidth="1.6" transform="rotate(60 16 16)" />
+                        <ellipse cx="16" cy="16" rx="12" ry="4.6" stroke="#61DAFB" strokeWidth="1.6" transform="rotate(120 16 16)" />
                       </svg>
-                    </div>
 
-                    {/* Race Name */}
-                    <div className="next-race-name">React & GSAP</div>
+                      {/* Node.js */}
+                      <svg viewBox="0 0 32 32" fill="none" className="trial-tech-icon" aria-label="Node.js">
+                        <path d="M16 3L27.5 9.6V22.4L16 29L4.5 22.4V9.6L16 3Z" stroke="#8CC84B" strokeWidth="2" fill="rgba(140, 200, 75, 0.14)" />
+                        <text x="16" y="20" textAnchor="middle" fill="#8CC84B" fontFamily="'Outfit', sans-serif" fontWeight="800" fontSize="9.5">JS</text>
+                      </svg>
 
-                    {/* Laurel Wreath with coding info */}
-                    <div className="next-race-laurel-w">
-                      <div className="laurel-svg-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <svg viewBox="0 0 100 50" fill="currentColor" style={{ width: '85%', height: '85%' }}>
-                          {/* Wreath left */}
-                          <path d="M 40 45 C 30 45, 15 35, 15 25 C 15 15, 25 10, 35 15 C 33 20, 25 22, 23 28 C 21 34, 30 38, 38 40" />
-                          {/* Wreath right */}
-                          <path d="M 60 45 C 70 45, 85 35, 85 25 C 85 15, 75 10, 65 15 C 67 20, 75 22, 77 28 C 79 34, 70 38, 62 40" />
-                          {/* JS Logo center */}
-                          <text x="50" y="32" fontSize="14" fontWeight="800" textAnchor="middle" fill="currentColor" style={{ fontFamily: 'Outfit' }}>JS</text>
-                        </svg>
-                      </div>
-                      <div className="laurel-subtext">
-                        CREATIVE CODING<br />
+                      {/* MongoDB */}
+                      <svg viewBox="0 0 32 32" fill="none" className="trial-tech-icon" aria-label="MongoDB">
+                        <path d="M16 3C16 3 9 11 9 18.5C9 23.2 12.2 26.8 15.4 28V30H16.6V28C19.8 26.8 23 23.2 23 18.5C23 11 16 3 16 3Z" fill="#47A248" />
+                        <path d="M16 6V27.5" stroke="#B8E986" strokeWidth="1.2" strokeLinecap="round" />
+                      </svg>
 
-                      </div>
+                      {/* GitHub */}
+                      <svg viewBox="0 0 32 32" fill="none" className="trial-tech-icon" aria-label="GitHub">
+                        <path
+                          fillRule="evenodd"
+                          clipRule="evenodd"
+                          d="M16 3C8.82 3 3 8.82 3 16C3 21.75 6.73 26.62 11.89 28.34C12.54 28.46 12.78 28.06 12.78 27.72C12.78 27.41 12.77 26.59 12.76 25.51C9.14 26.3 8.38 23.77 8.38 23.77C7.79 22.27 6.94 21.87 6.94 21.87C5.76 21.06 7.03 21.08 7.03 21.08C8.33 21.17 9.02 22.42 9.02 22.42C10.18 24.41 12.06 23.83 12.8 23.5C12.92 22.66 13.25 22.09 13.62 21.77C10.73 21.44 7.7 20.32 7.7 15.34C7.7 13.92 8.21 12.76 9.04 11.85C8.9 11.52 8.46 10.2 9.17 8.4C9.17 8.4 10.26 8.05 12.75 9.73C13.79 9.44 14.9 9.3 16 9.29C17.1 9.3 18.21 9.44 19.25 9.73C21.74 8.05 22.83 8.4 22.83 8.4C23.54 10.2 23.1 11.52 22.96 11.85C23.79 12.76 24.3 13.92 24.3 15.34C24.3 20.33 21.26 21.44 18.37 21.76C18.84 22.16 19.25 22.95 19.25 24.16C19.25 25.9 19.23 27.3 19.23 27.72C19.23 28.06 19.47 28.47 20.13 28.34C25.28 26.62 29 21.75 29 16C29 8.82 23.18 3 16 3Z"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
                     </div>
                   </div>
                 </div>
+
+                {/* Geometric Electric Blue Corner Accents */}
+                <div className="hero-corner-accent corner-left" aria-hidden="true"></div>
+                <div className="hero-corner-accent corner-right" aria-hidden="true"></div>
               </section>
             </div>
           </div>
