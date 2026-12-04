@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motion, useAnimation, AnimatePresence } from 'framer-motion'
 import Lenis from 'lenis'
 import heroImage from './assets/hero_me.png'
+import meMultipleImage from './assets/me_multiple.jpeg'
 import backgroundVideo from './assets/hero_background_2.mp4'
 import Navbar from './components/Navbar'
 import Menu from './components/Menu'
@@ -2018,7 +2019,7 @@ const App = () => {
           {/* Section 2: is-otot-end */}
           <section className="is-otot-end">
             <div className="otot-home-end-img-w">
-              <img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/68302ff5ff89a9a4afb8c19e_ln-home-helm-large.webp" alt="Lando lifting helmet up" className="image is-otot-home-end" />
+              <img src={meMultipleImage} alt="Nisarg Darji" className="image is-otot-home-end" />
             </div>
           </section>
         </div>

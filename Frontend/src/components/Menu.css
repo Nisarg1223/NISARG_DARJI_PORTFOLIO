@@ -1,0 +1,355 @@
+/* ==========================================================================
+   EDITORIAL CARD-DECK MENU OVERLAY (#C28F2F)
+   ========================================================================== */
+
+.menu-overlay.menu-deck-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: #C28F2F;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transform: translateY(-100%);
+  padding: 2rem 3.5rem 1.8rem 3.5rem;
+  box-sizing: border-box;
+}
+
+/* Subtle warm paper grain overlay */
+.menu-deck-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Top Bar */
+.menu-deck-header {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.menu-deck-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu-deck-mug {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+}
+
+.menu-deck-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.02em;
+}
+
+.menu-deck-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #E84D2A;
+  display: inline-block;
+}
+
+.menu-deck-sub {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.menu-deck-close-pill {
+  background-color: #F7B7D2;
+  color: #1A1612;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.55rem 1.35rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.25s ease;
+}
+
+.menu-deck-close-pill:hover {
+  background-color: #ffcbe1;
+  transform: scale(1.04);
+}
+
+/* Center Stage: 4 Big Cards */
+.menu-deck-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1.5rem 0;
+}
+
+.menu-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2.4rem);
+  width: 100%;
+  max-width: 1320px;
+  align-items: stretch;
+}
+
+/* Individual Tactile Cream Card */
+.menu-deck-card {
+  position: relative;
+  background-color: #F6F1E6;
+  border-radius: 16px;
+  padding: 14px 14px 22px 14px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-align: left;
+  border: none;
+  box-shadow: 0 18px 40px rgba(45, 28, 5, 0.22), 0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: rotate(var(--card-tilt, 0deg));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.menu-deck-card:hover {
+  transform: rotate(0deg) translateY(-12px) scale(1.03);
+  box-shadow: 0 28px 56px rgba(35, 20, 4, 0.32), 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.menu-deck-card.is-active {
+  outline: 3px solid #E84D2A;
+  outline-offset: 3px;
+}
+
+/* Artwork Frame inside Card */
+.menu-deck-card-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--art-bg, #2340C8);
+  margin-bottom: 14px;
+}
+
+.menu-deck-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.menu-deck-card:hover .menu-deck-card-art img {
+  transform: scale(1.06);
+}
+
+/* Card Footer Copy */
+.menu-deck-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 4px 0 4px;
+}
+
+.menu-deck-card-num {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #E84D2A;
+}
+
+.menu-deck-card-title {
+  margin: 4px 0 0 0;
+  font-family: 'Big Shoulders Display', 'Outfit', sans-serif;
+  font-size: clamp(1.6rem, 2.2vw, 2.15rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #1A1612;
+}
+
+.menu-deck-card-desc {
+  margin: 4px 0 0 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #4A4238;
+}
+
+/* Bottom Minimal Footer */
+.menu-deck-footer {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.menu-deck-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.menu-deck-footer-link {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1A1612;
+  background: rgba(246, 241, 230, 0.9);
+  padding: 0.42rem 0.95rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.menu-deck-footer-link:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.menu-deck-socials {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.menu-deck-socials a {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+
+.menu-deck-socials a:hover {
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .menu-overlay.menu-deck-overlay {
+    padding: 1.5rem 2rem;
+  }
+
+  .menu-deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+    gap: 1.4rem;
+  }
+
+  .menu-deck-card-art {
+    aspect-ratio: 4 / 3.6;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-overlay.menu-deck-overlay {
+    padding: 1.1rem 1rem 1.4rem 1rem;
+  }
+
+  .menu-deck-mug {
+    width: 34px;
+    height: 34px;
+  }
+
+  .menu-deck-brand-text {
+    font-size: 0.86rem;
+    gap: 0.5rem;
+  }
+
+  .menu-deck-sub {
+    display: none;
+  }
+
+  .menu-deck-close-pill {
+    padding: 0.42rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .menu-deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .menu-deck-card {
+    padding: 9px 9px 14px 9px;
+    border-radius: 12px;
+  }
+
+  .menu-deck-card-art {
+    aspect-ratio: 4 / 4;
+    border-radius: 8px;
+    margin-bottom: 9px;
+  }
+
+  .menu-deck-card-num {
+    font-size: 1.15rem;
+  }
+
+  .menu-deck-card-title {
+    font-size: 1.25rem;
+  }
+
+  .menu-deck-card-desc {
+    font-size: 0.72rem;
+  }
+
+  .menu-deck-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}

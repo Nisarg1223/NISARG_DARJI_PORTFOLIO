@@ -13,51 +13,51 @@ import iconTopRight from '../assets/special_icon_image_4.png'
 const CERTIFICATES_DATA = [
   {
     id: 0,
-    heading: 'To those who shape the world,',
+    heading: 'TCS iON Career Edge — Young Professional',
     title: 'Tata Consultancy Services (TCS iON)',
     subtitle: 'TCS iON Career Edge — Young Professional',
     year: '2024',
     certImage: tcsCertJpg,
     tag: '01 / 03 · TCS iON',
     paragraphs: [
-      'Design and engineering were never meant to happen through buttons, commands, and rigid workflows.',
-      'It begins more naturally than that, through foundational logic, creative architecture, conversation, and iteration. Through the back-and-forth between instinct and judgment that gives technology its life.',
-      'Completed industry training with Tata Consultancy Services (TCS iON), covering core IT systems, Artificial Intelligence foundations, agile delivery, executive communication, and professional etiquette.',
-      'So you can build with precision, solve more thoughtfully, and stay closer to the ideas that matter most.'
+      'Issued by Tata Consultancy Services (TCS iON) in 2024.',
+      'This industry-ready certification covers core Information Technology systems, Artificial Intelligence foundations, Agile delivery methodologies, and real-world software engineering workflows.',
+      'It also validates essential workplace competencies including structured problem-solving, executive communication, presentation skills, and professional etiquette.',
+      'Verified credential awarded to Nisarg Darji upon successful completion of all assessments.'
     ],
-    signoff: 'This is for you.'
+    signoff: '01 / 03 · TCS iON · 2024'
   },
   {
     id: 1,
-    heading: 'To those who shape the world,',
+    heading: 'Ideation Poster Presentation — Campus Summit',
     title: 'SAL Education & Technical Institute',
     subtitle: 'Ideation Poster Presentation — Campus Summit',
     year: '2025',
     certImage: salCertPng,
     tag: '02 / 03 · SAL TECH',
     paragraphs: [
-      'Innovation was never meant to remain locked in textbooks, theoretical equations, or isolated notebooks.',
-      'It breathes when an idea meets real-world constraints. Through sketching, rapid prototyping, and the conviction to present breakthrough concepts before leading academic and technical mentors.',
-      'Honoring creative ideation, architectural clarity, and technical presentation recognized during the Ideation Poster Presentation at SAL Education Campus.',
-      'So you can explore without fear, question existing boundaries, and bring authentic vision to life.'
+      'Issued by SAL Education & Technical Institute in 2025.',
+      'Awarded for active participation and technical presentation at the Campus Summit Ideation Poster Presentation.',
+      'Recognizes creative ideation, system architecture clarity, rapid prototyping, and the ability to defend practical engineering solutions before academic and technical mentors.',
+      'Verified credential awarded to Nisarg Darji.'
     ],
-    signoff: 'This is for you.'
+    signoff: '02 / 03 · SAL TECH · 2025'
   },
   {
     id: 2,
-    heading: 'To those who shape the world,',
+    heading: 'Transform Your Everyday Work with Agents',
     title: 'Microsoft Learn',
     subtitle: 'Transform Your Everyday Work with Agents',
     year: '2026',
     certImage: microsoftCertJpg,
     tag: '03 / 03 · MICROSOFT',
     paragraphs: [
-      'Software engineering was never meant to be burdened by repetitive commands, fragmented tooling, and tedious glue code.',
-      'Autonomous AI agents, generative reasoning, and agentic workflows are redefining how human intent translates into production software. Where intent can be expressed directly, and routine friction fades into the background.',
-      'Official Microsoft Learn certification recognizing practical mastery in autonomous AI agents, intelligent multi-agent orchestration, and developer productivity transformation.',
-      'So you can architect at scale, create with velocity, and stay focused on the work that truly shapes the world.'
+      'Issued by Microsoft Learn in 2026.',
+      'Official Microsoft Learn credential recognizing practical proficiency in autonomous AI agents, generative reasoning, and agentic workflow automation.',
+      'Covers designing intelligent multi-agent orchestration, integrating AI copilots into everyday engineering tasks, and accelerating developer productivity.',
+      'Verified credential awarded to Nisarg Darji.'
     ],
-    signoff: 'This is for you.'
+    signoff: '03 / 03 · MICROSOFT · 2026'
   }
 ]
 
@@ -247,7 +247,7 @@ export default function CertificatePass({ onClose, initialIndex = 0, onSlideChan
       <div className="tracing-center-container" onClick={(e) => e.stopPropagation()}>
         {/* Handwritten Cursive Title on Top */}
         <div className="tracing-cursive-title">
-          my certificate
+          my certificates
         </div>
 
         <div className="tracing-stage-assembly">

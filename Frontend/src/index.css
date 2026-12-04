@@ -1518,6 +1518,7 @@ html.lenis body {
   pointer-events: none;
   padding: 0 !important;
   margin: 0 !important;
+  background-color: #01399e;
 }
 
 .is-otot-end.is-active {
@@ -1529,14 +1530,18 @@ html.lenis body {
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .image.is-otot-home-end {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  object-position: center top !important;
   display: block;
-  transform: scale(1.1);
+  transform: scale(1.04);
 }
 
 .otot-home-layout {
@@ -7613,16 +7618,21 @@ html.lenis body {
 
 /* Handwritten Cursive Title on Top */
 .tracing-cursive-title {
+  position: absolute;
+  top: clamp(2rem, 5.5vh, 3.8rem);
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
   font-family: 'Satisfy', 'Caveat', cursive;
-  font-size: 2.85rem;
+  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
   color: #FFFFFF;
-  margin-bottom: 0.85rem;
+  margin: 0;
   text-align: center;
   letter-spacing: 0.03em;
-  transform: rotate(-2.5deg);
   text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
   pointer-events: none;
   user-select: none;
+  white-space: nowrap;
+  z-index: 25;
 }
 
 /* The Assembly holding Back Box, Paper Sheet, and Front Box */
